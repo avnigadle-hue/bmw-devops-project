@@ -1,0 +1,19 @@
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:5000:5000"
+    restart: unless-stopped
+
+  monitor:
+    build: .
+    command: ["python", "-u", "automation.py"]
+    environment:
+      THRESHOLD: "80"
+      LOG_FILE: "/logs/system.log"
+    volumes:
+      - monitoring-logs:/logs
+    restart: unless-stopped
+
+volumes:
+  monitoring-logs:
