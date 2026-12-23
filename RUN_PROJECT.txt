@@ -1,0 +1,52 @@
+# PART 1: RUN ON YOUR OWN LAPTOP
+
+# Start Docker Desktop and open PowerShell.
+
+# Open project folder
+cd "$HOME\OneDrive\Desktop\bmw-devops-project"
+
+# Build images and start containers
+docker compose up -d --build
+
+# Check running containers
+docker compose ps
+
+# Open website
+start http://localhost:5000/metrics
+
+# View continuous monitoring (Ctrl+C to exit)
+docker compose logs -f monitor
+
+
+# PART 2: RUN ON ANOTHER LAPTOP
+
+# Install Git and Docker Desktop. Start Docker Desktop.
+
+# Download project
+git clone https://github.com/avnigadle-hue/bmw-devops-project.git
+
+# Open project folder
+cd bmw-devops-project
+
+# Build and start containers
+docker compose up -d --build
+
+# Open website
+start http://localhost:5000/metrics
+
+# View continuous monitoring
+docker compose logs -f monitor
+
+
+# PART 3: GITHUB ACTIONS
+
+# Open:
+https://github.com/avnigadle-hue/bmw-devops-project/actions
+
+# Select DevOps CI Pipeline
+# Click Run workflow
+# Select main branch and run
+# Open the workflow result to show tests and Docker build
+
+# GitHub Actions tests and builds the project.
+# It does not currently deploy or host the application.
